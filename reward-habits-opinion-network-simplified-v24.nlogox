@@ -1084,7 +1084,6 @@ to-report bounded-random-normal [mean-value deviation minimum maximum]
 end
 ]]></code>
   <widgets>
-
     <view x="440" wrappingAllowedX="false" y="10" frameRate="30.0" minPycor="-30" height="275" showTickCounter="true" patchSize="4.5" fontSize="10" wrappingAllowedY="false" width="275" tickCounterLabel="ticks" maxPycor="30" updateMode="1" maxPxcor="30" minPxcor="-30"></view>
     <button x="10" y="10" height="35" disableUntilTicks="false" forever="false" kind="Observer" width="80">setup</button>
     <button x="95" y="10" height="35" disableUntilTicks="false" forever="true" kind="Observer" width="80">go</button>
@@ -1093,24 +1092,24 @@ end
     <switch x="10" y="82" height="33" on="true" variable="program-on?" display="program-on?" width="205" sizeVersion="0"></switch>
     <switch x="225" y="82" height="33" on="true" variable="wom-on?" display="wom-on?" width="205" sizeVersion="0"></switch>
     <note x="10" y="122" backgroundDark="603979776" fontSize="12" width="420" markdown="false" height="22" textColorDark="-1" textColorLight="-16777216" backgroundLight="603979776">2. SALIENCE MODEL  (crowding-out above 0.60)</note>
-    <slider x="10" step="0.05" y="149" max="1" display="reward-salience" height="33" min="0" direction="Horizontal" default="0.15" variable="reward-salience" width="420" sizeVersion="0"></slider>
+    <slider x="10" step="0.05" y="149" max="1" display="reward-salience" height="33" min="0" direction="Horizontal" default="0.1" variable="reward-salience" width="420" sizeVersion="0"></slider>
     <note x="10" y="189" backgroundDark="603979776" fontSize="12" width="420" markdown="false" height="22" textColorDark="-1" textColorLight="-16777216" backgroundLight="603979776">3. OPINION DYNAMICS</note>
-    <slider x="10" step="0.1" y="216" max="3" display="opinion-weight" height="33" min="0" direction="Horizontal" default="1.0" variable="opinion-weight" width="205" sizeVersion="0"></slider>
-    <slider x="225" step="0.05" y="216" max="1" display="confidence-bound" height="33" min="0.05" direction="Horizontal" default="0.15" variable="confidence-bound" width="205" sizeVersion="0"></slider>
-    <chooser x="10" y="256" height="55" variable="initial-opinion-distribution" current="1" display="initial-opinion-distribution" width="420" sizeVersion="0">
+    <slider x="10" step="0.1" y="216" max="3" display="opinion-weight" height="33" min="0" direction="Horizontal" default="2.5" variable="opinion-weight" width="205" sizeVersion="0"></slider>
+    <slider x="225" step="0.05" y="216" max="1" display="confidence-bound" height="33" min="0.05" direction="Horizontal" default="0.05" variable="confidence-bound" width="205" sizeVersion="0"></slider>
+    <chooser x="10" y="256" height="55" variable="initial-opinion-distribution" current="2" display="initial-opinion-distribution" width="420" sizeVersion="0">
       <choice type="string" value="normal-around-0"></choice>
       <choice type="string" value="uniform"></choice>
       <choice type="string" value="bimodal"></choice>
       <choice type="string" value="all-neutral"></choice>
     </chooser>
     <note x="10" y="318" backgroundDark="603979776" fontSize="12" width="420" markdown="false" height="22" textColorDark="-1" textColorLight="-16777216" backgroundLight="603979776">4. NETWORK STRUCTURE</note>
-    <chooser x="10" y="345" height="55" variable="network-topology" current="0" display="network-topology" width="205" sizeVersion="0">
+    <chooser x="10" y="345" height="55" variable="network-topology" current="2" display="network-topology" width="205" sizeVersion="0">
       <choice type="string" value="small-world"></choice>
       <choice type="string" value="ring-lattice"></choice>
       <choice type="string" value="preferential-attachment"></choice>
     </chooser>
-    <slider x="225" step="2" y="345" max="20" display="network-degree" height="33" min="2" direction="Horizontal" default="10.0" variable="network-degree" width="205" sizeVersion="0"></slider>
-    <slider x="225" step="0.1" y="380" max="3" display="conformity-weight" height="33" min="0" direction="Horizontal" default="1.0" variable="conformity-weight" width="205" sizeVersion="0"></slider>
+    <slider x="225" step="2" y="345" max="20" display="network-degree" height="33" min="2" direction="Horizontal" default="8.0" variable="network-degree" width="205" sizeVersion="0"></slider>
+    <slider x="225" step="0.05" y="380" max="3" display="conformity-weight" height="33" min="0" direction="Horizontal" default="0.75" variable="conformity-weight" width="205" sizeVersion="0"></slider>
     <monitor x="10" precision="3" y="420" height="45" fontSize="11" display="target choice rate" width="205" sizeVersion="0">current-choice-rate</monitor>
     <monitor x="225" precision="3" y="420" height="45" fontSize="11" display="phase / cycle" width="205" sizeVersion="0">condition-and-cycle</monitor>
     <monitor x="10" precision="3" y="470" height="45" fontSize="11" display="mean habit" width="205" sizeVersion="0">mean-habit</monitor>
@@ -1232,7 +1231,7 @@ end
         <update>histogram [opinion] of shoppers</update>
       </pen>
     </plot>
-    </widgets>
+  </widgets>
   <info><![CDATA[## 1. Що це за модель
 
 Агентна модель того, як програма лояльності та розмови між покупцями
@@ -2382,7 +2381,6 @@ reward-salience`, тобто 0.45, а не 0.10 як було при 0.5). Ал�
   <previewCommands>setup
 run-to-end</previewCommands>
   <experiments>
-
     <experiment name="E1 Amplification" repetitions="40" sequentialRunOrder="true" runMetricsEveryStep="false">
       <setup>random-seed behaviorspace-run-number
 setup</setup>
@@ -2794,5 +2792,5 @@ setup</setup>
         </enumeratedValueSet>
       </constants>
     </experiment>
-    </experiments>
+  </experiments>
 </model>
